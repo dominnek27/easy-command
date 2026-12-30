@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "easycommand",
+  "version": "${version}",
+  "name": "Easy Command",
+  "description": "Kreator itemów w menu: nazwy, opisy, enchanty, staty, particlesy i efekty bez pisania komend.",
+  "authors": [
+    "Dominik (Dominnek)"
+  ],
+  "license": "All-Rights-Reserved",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "pl.dominnek.easycommand.EasyCommand"
+    ],
+    "client": [
+      "pl.dominnek.easycommand.client.EasyCommandClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.4",
+    "minecraft": "~26.2",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
