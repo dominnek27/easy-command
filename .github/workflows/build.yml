@@ -1,0 +1,36 @@
+name: Buduj i wydaj
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: wydanie
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 25
+      - name: Budowanie
+        run: |
+          chmod +x gradlew
+          ./gradlew build
+      - name: Wydanie nowej wersji
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION=$(grep '^version=' gradle.properties | cut -d= -f2 | tr -d '\r ')
+          if gh release view "v$VERSION" >/dev/null 2>&1; then
+            echo "Wersja $VERSION już wydana. Podnieś version w gradle.properties, żeby wydać nową."
+          else
+            gh release create "v$VERSION" "build/libs/easy-command-$VERSION.jar" --target "$GITHUB_SHA" --title "Easy Command $VERSION" --generate-notes
+          fi
