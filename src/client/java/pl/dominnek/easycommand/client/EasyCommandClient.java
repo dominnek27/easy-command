@@ -16,6 +16,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Player;
 
 import pl.dominnek.easycommand.EasyCommand;
+import pl.dominnek.easycommand.spec.Presets;
 
 /** Easy Command - autor: Dominik (Dominnek). */
 public class EasyCommandClient implements ClientModInitializer {

@@ -1,4 +1,4 @@
-package pl.dominnek.easycommand.client;
+package pl.dominnek.easycommand.spec;
 
 import java.nio.file.Files;
 import java.nio.file.Path;

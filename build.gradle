@@ -21,6 +21,16 @@ loom {
 	}
 }
 
+// Testy na prawdziwym serwerze Minecrafta. Odpalają się same przy "gradlew build".
+fabricApi {
+	configureTests {
+		createSourceSet = true
+		modId = "easycommand-test"
+		enableClientGameTests = false
+		eula = true
+	}
+}
+
 dependencies {
 	// To change the versions see the gradle.properties file
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"

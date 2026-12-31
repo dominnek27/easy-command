@@ -1,4 +1,4 @@
-package pl.dominnek.easycommand.client;
+package pl.dominnek.easycommand.spec;
 
 import java.io.InputStreamReader;
 import java.io.Reader;
@@ -20,7 +20,13 @@ import pl.dominnek.easycommand.HeldTag;
 public final class GiveCommand {
 	private static final Map<String, Defaults> DEFAULTS = loadDefaults();
 
+	private static final String TOTEM = "minecraft:totem_of_undying";
+
 	private GiveCommand() { }
+
+	private static boolean isTotem(ItemSpec s) {
+		return s.totem || s.item.equals(TOTEM);
+	}
 
 	private static class Defaults {
 		List<Mod> mods = List.of();
@@ -107,14 +113,18 @@ public final class GiveCommand {
 			if (defaults.slot == null) c.add("equippable={slot:\"chest\"}");
 		}
 
-		// Nieskończony totem obsługuje mod, więc zwykły totem gry trzeba wtedy wyłączyć.
-		if (s.totem && !s.infinite) {
+		// Totem z cooldownem obsługuje mod, więc zwykły totem gry trzeba wtedy wyłączyć.
+		// Bez cooldownu zostaje, żeby na serwerze bez moda zadziałał chociaż raz.
+		boolean realTotem = s.item.equals(TOTEM);
+		boolean modOnly = s.infinite && s.totemCooldown > 0;
+
+		if (s.totem && !realTotem && !modOnly) {
 			c.add("death_protection={death_effects:[{type:\"minecraft:clear_all_effects\"},"
 					+ "{type:\"minecraft:apply_effects\",effects:["
 					+ "{id:\"minecraft:regeneration\",amplifier:1,duration:900,show_icon:true},"
 					+ "{id:\"minecraft:absorption\",amplifier:1,duration:100,show_icon:true},"
 					+ "{id:\"minecraft:fire_resistance\",duration:800,show_icon:true}]}]}");
-		} else if (s.infinite && s.item.equals("minecraft:totem_of_undying")) {
+		} else if (realTotem && modOnly) {
 			c.add("!death_protection");
 		}
 
@@ -147,7 +157,7 @@ public final class GiveCommand {
 		if (!tag.isEmpty()) {
 			// Własna grupa, żeby cooldown nie blokował wszystkich itemów tego typu.
 			double cooldown = Math.max(!s.useAbility.isEmpty() ? s.useCooldown : 0, s.zone ? s.zoneCooldown : 0);
-			cooldown = Math.max(cooldown, s.totem && s.infinite ? s.totemCooldown : 0);
+			cooldown = Math.max(cooldown, isTotem(s) && s.infinite ? s.totemCooldown : 0);
 
 			if (cooldown > 0 || !s.useAbility.isEmpty()) {
 				c.add("use_cooldown={seconds:" + number(Math.max(0.5, cooldown)) + "f,cooldown_group:\"easycommand:" + uid + "\"}");
@@ -190,7 +200,7 @@ public final class GiveCommand {
 		if (s.infinite) {
 			d.put("i", "1");
 			if (isId(s.breaker)) d.put("kb", fullId(s.breaker));
-			if (s.totem) d.put("t", number(s.totemCooldown));
+			if (isTotem(s)) d.put("t", number(s.totemCooldown));
 		}
 
 		if (s.destroyer) d.put("k", "1");

@@ -213,6 +213,8 @@ public final class Powers {
 			ItemStack stack = entity.getItemInHand(hand);
 			HeldTag tag = EasyCommand.tag(stack);
 			double cooldown = tag.totemCooldown();
+			// Itemy z 1.2.0: nieskończony totem bez włączonego "Działa jak totem".
+			if (cooldown < 0 && tag.infinite() && BuiltInRegistries.ITEM.getKey(stack.getItem()).toString().equals("minecraft:totem_of_undying")) cooldown = 0;
 			if (cooldown < 0 || !ready(entity, tag, "totem", cooldown)) continue;
 
 			entity.setHealth(1);

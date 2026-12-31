@@ -22,6 +22,12 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
 import pl.dominnek.easycommand.client.Flat.Kind;
+import pl.dominnek.easycommand.spec.Catalog;
+import pl.dominnek.easycommand.spec.ColorText;
+import pl.dominnek.easycommand.spec.CommandTemplates;
+import pl.dominnek.easycommand.spec.GiveCommand;
+import pl.dominnek.easycommand.spec.ItemSpec;
+import pl.dominnek.easycommand.spec.Presets;
 
 /** Główne menu moda. */
 public class EasyScreen extends Screen {
@@ -48,6 +54,7 @@ public class EasyScreen extends Screen {
 	private static String search = "";
 	private static String presetName = "";
 	private static CommandTemplates.Template template;
+	private static int commandGroup;
 	private static final Map<String, List<String>> VALUES = new HashMap<>();
 	private static String blockCommand = "";
 	private static String blockType = "command_block";
@@ -521,13 +528,26 @@ public class EasyScreen extends Screen {
 	private void commandTab() {
 		if (template == null) {
 			int third = w / 3;
-			int perPage = (rows - 1) * 3;
-			int start = pager(CommandTemplates.ALL.size(), perPage, "Wybierz komendę");
+			List<CommandTemplates.Group> groups = CommandTemplates.GROUPS;
 
-			for (int i = start; i < Math.min(CommandTemplates.ALL.size(), start + perPage); i++) {
-				CommandTemplates.Template option = CommandTemplates.ALL.get(i);
+			for (int i = 0; i < groups.size(); i++) {
+				int index = i;
+				int x0 = left + w * i / groups.size();
+				int x1 = left + w * (i + 1) / groups.size();
+				segment(groups.get(i).label(), x0 + 1, top, x1 - x0 - 4, () -> commandGroup == index, () -> {
+					commandGroup = index;
+					open(tab, 0);
+				});
+			}
+
+			List<CommandTemplates.Template> commands = groups.get(commandGroup).templates();
+			int perPage = (rows - 2) * 3;
+			int start = pager(commands.size(), perPage, groups.get(commandGroup).hint());
+
+			for (int i = start; i < Math.min(commands.size(), start + perPage); i++) {
+				CommandTemplates.Template option = commands.get(i);
 				int at = i - start;
-				flat(Kind.NORMAL, option.label(), left + at % 3 * third + 1, top + at / 3 * ROW, third - 4, () -> {
+				flat(Kind.NORMAL, option.label(), left + at % 3 * third + 1, top + (1 + at / 3) * ROW, third - 4, () -> {
 					template = option;
 					open(tab, page);
 				});
