@@ -39,7 +39,7 @@ public final class ParticleShapes {
 				for (int i = 0; i < amount; i++) circle(time + i * Math.PI * 2 / amount, 0.35, 2.15, sink);
 			}
 			case "wings" -> {
-				if (tick % 4 != 0) return;
+				if (tick % 3 != 0) return;
 				int feathers = 3 + amount;
 				double flap = 0.75 + 0.2 * Math.sin(tick * 0.15);
 

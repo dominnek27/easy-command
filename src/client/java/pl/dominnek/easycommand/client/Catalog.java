@@ -6,36 +6,48 @@ import java.util.List;
 public final class Catalog {
 	private Catalog() { }
 
-	public record Stat(String id, String label, boolean percent) { }
+	public record Stat(String id, String label, boolean percent, double base) { }
+
+	public record Enchant(String id, int max) { }
 
 	public record Option(String id, String label) { }
 
-	public static final List<String> ENCHANTS = List.of(
-			"sharpness", "smite", "bane_of_arthropods", "fire_aspect", "knockback", "looting", "sweeping_edge",
-			"unbreaking", "mending", "efficiency", "fortune", "silk_touch",
-			"protection", "fire_protection", "blast_protection", "projectile_protection", "thorns",
-			"feather_falling", "depth_strider", "frost_walker", "soul_speed", "swift_sneak", "respiration", "aqua_affinity",
-			"power", "punch", "flame", "infinity", "multishot", "piercing", "quick_charge",
-			"loyalty", "riptide", "channeling", "impaling", "density", "breach", "wind_burst", "lunge",
-			"luck_of_the_sea", "lure", "binding_curse", "vanishing_curse");
+	/** Enchant i jego najwyższy zwykły poziom. */
+	public static final List<Enchant> ENCHANTS = List.of(
+			new Enchant("sharpness", 5), new Enchant("smite", 5), new Enchant("bane_of_arthropods", 5),
+			new Enchant("fire_aspect", 2), new Enchant("knockback", 2), new Enchant("looting", 3),
+			new Enchant("sweeping_edge", 3), new Enchant("unbreaking", 3), new Enchant("mending", 1),
+			new Enchant("efficiency", 5), new Enchant("fortune", 3), new Enchant("silk_touch", 1),
+			new Enchant("protection", 4), new Enchant("fire_protection", 4), new Enchant("blast_protection", 4),
+			new Enchant("projectile_protection", 4), new Enchant("thorns", 3), new Enchant("feather_falling", 4),
+			new Enchant("depth_strider", 3), new Enchant("frost_walker", 2), new Enchant("soul_speed", 3),
+			new Enchant("swift_sneak", 3), new Enchant("respiration", 3), new Enchant("aqua_affinity", 1),
+			new Enchant("power", 5), new Enchant("punch", 2), new Enchant("flame", 1),
+			new Enchant("infinity", 1), new Enchant("multishot", 1), new Enchant("piercing", 4),
+			new Enchant("quick_charge", 3), new Enchant("loyalty", 3), new Enchant("riptide", 3),
+			new Enchant("channeling", 1), new Enchant("impaling", 5), new Enchant("density", 5),
+			new Enchant("breach", 4), new Enchant("wind_burst", 3), new Enchant("lunge", 3),
+			new Enchant("luck_of_the_sea", 3), new Enchant("lure", 3), new Enchant("binding_curse", 1),
+			new Enchant("vanishing_curse", 1));
 
+	/** base = wartość gracza bez żadnych itemów, w procentach albo punktach. */
 	public static final List<Stat> STATS = List.of(
-			new Stat("attack_damage", "Obrażenia", false),
-			new Stat("attack_speed", "Szybkość ataku", false),
-			new Stat("max_health", "Życie (2 = serce)", false),
-			new Stat("movement_speed", "Szybkość %", true),
-			new Stat("jump_strength", "Skok %", true),
-			new Stat("scale", "Wielkość gracza %", true),
-			new Stat("armor", "Pancerz", false),
-			new Stat("armor_toughness", "Twardość pancerza", false),
-			new Stat("entity_interaction_range", "Zasięg bicia", false),
-			new Stat("block_interaction_range", "Zasięg bloków", false),
-			new Stat("attack_knockback", "Odrzut", false),
-			new Stat("block_break_speed", "Kopanie %", true),
-			new Stat("gravity", "Grawitacja %", true),
-			new Stat("step_height", "Wysokość kroku", false),
-			new Stat("safe_fall_distance", "Bezp. upadek", false),
-			new Stat("luck", "Szczęście", false));
+			new Stat("attack_damage", "Obrażenia", false, 1),
+			new Stat("attack_speed", "Szybkość ataku", false, 4),
+			new Stat("max_health", "Życie (2 = serce)", false, 20),
+			new Stat("movement_speed", "Szybkość", true, 100),
+			new Stat("jump_strength", "Skok", true, 100),
+			new Stat("scale", "Wielkość gracza", true, 100),
+			new Stat("armor", "Pancerz", false, 0),
+			new Stat("armor_toughness", "Twardość panc.", false, 0),
+			new Stat("entity_interaction_range", "Zasięg bicia", false, 3),
+			new Stat("block_interaction_range", "Zasięg bloków", false, 4.5),
+			new Stat("attack_knockback", "Odrzut", false, 0),
+			new Stat("block_break_speed", "Kopanie", true, 100),
+			new Stat("gravity", "Grawitacja", true, 100),
+			new Stat("step_height", "Wys. kroku", false, 0.6),
+			new Stat("safe_fall_distance", "Bezp. upadek", false, 3),
+			new Stat("luck", "Szczęście", false, 0));
 
 	public static final List<String> EFFECTS = List.of(
 			"speed", "strength", "regeneration", "resistance", "fire_resistance", "night_vision", "jump_boost", "haste",
@@ -80,9 +92,20 @@ public final class Catalog {
 			new Option("auto", "domyślna"), new Option("common", "zwykła"), new Option("uncommon", "niezwykła"),
 			new Option("rare", "rzadka"), new Option("epic", "epicka"));
 
-	public static final List<Option> SLOTS = List.of(
-			new Option("auto", "auto"), new Option("mainhand", "główna ręka"), new Option("offhand", "druga ręka"),
-			new Option("hand", "obie ręce"), new Option("armor", "zbroja"), new Option("any", "wszędzie"));
+	public static final List<Option> USE_ABILITIES = List.of(
+			new Option("", "Brak"), new Option("dash", "Zryw do przodu"), new Option("jump", "Wyskok w górę"),
+			new Option("teleport", "Teleport"), new Option("fireball", "Kula ognia"), new Option("lightning", "Piorun"),
+			new Option("explosion", "Wybuch"), new Option("push", "Odepchnij"), new Option("pull", "Przyciągnij"),
+			new Option("heal", "Lecz siebie"), new Option("effects", "Tylko efekty"));
+
+	public static final List<Option> HIT_ABILITIES = List.of(
+			new Option("", "Brak"), new Option("lightning", "Piorun"), new Option("explosion", "Wybuch"),
+			new Option("launch", "Podrzuć"), new Option("fire", "Podpal"), new Option("push", "Odepchnij"),
+			new Option("pull", "Przyciągnij"), new Option("lifesteal", "Kradnij życie"));
+
+	public static final List<Option> ZONE_TARGETS = List.of(
+			new Option("all", "wszyscy gracze"), new Option("me", "tylko ja"), new Option("others", "inni gracze"),
+			new Option("mobs", "moby"), new Option("living", "gracze i moby"));
 
 	public static int indexOf(List<Option> options, String id) {
 		for (int i = 0; i < options.size(); i++) {

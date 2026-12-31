@@ -9,4 +9,4 @@ Pobierz `.jar` z zakładki **Releases** i wrzuć do `mods` razem z Fabric API. `
 
 ## Nowa wersja
 Zmień `version=` w `gradle.properties` i wrzuć pliki na GitHuba. Reszta robi się sama,
-a mod w grze pokaże aktualizację (menu -> Cechy).
+a mod w grze pokaże aktualizację (menu -> Update).
