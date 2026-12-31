@@ -215,7 +215,7 @@ public class EasyCommandGameTest {
 			// Te wymagają istniejącej tabeli albo drużyny.
 			if (command.startsWith("scoreboard") || command.startsWith("team")) continue;
 			ParseResults<CommandSourceStack> parsed = server.getCommands().getDispatcher().parse(command, server.createCommandSourceStack());
-			if (parsed.getReader().canRead() || parsed.getContext().getCommand() == null) bad.add(command + " " + parsed.getExceptions().values());
+			if (parsed.getReader().canRead() || parsed.getContext().getLastChild().getCommand() == null) bad.add(command + " " + parsed.getExceptions().values());
 		}
 
 		check(helper, bad.isEmpty(), "Złe komendy: " + String.join(" | ", bad));
